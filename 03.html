@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>موقع وذكر - ناف بار ثابت</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #202020;
+      color: rgb(0, 0, 0);
+      padding-top: 85px;
+    }
+
+    nav {
+      background-color: #000000;
+      width: 83%;
+      height: 45px;
+      margin: 20px auto 0 auto;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      position: fixed;
+      z-index: 1000;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 22px;
+      color: #D4AF37;
+      user-select: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: block;
+      white-space: nowrap;
+    }
+
+    .nav-links li a:hover {
+      background-color: white;
+      color: #121212;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: white;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown {
+      display: none;
+      width: 90%;
+      margin: 0 auto;
+      background-color: #000000;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      padding: 10px 0;
+      text-align: center;
+      position: fixed;
+      z-index: 900;
+      top: 65px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .dropdown.active {
+      display: block;
+    }
+
+    .dropdown a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 10px 0;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown a:hover {
+      background-color: white;
+      color: #121212;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.social-footer {
+  width: 100%;
+  background: #0d0d0d;
+  color: #fff;
+  padding: 20px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid #d4af37;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 50px;
+  box-sizing: border-box;  /* إضافة */
+}
+
+.footer-right {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.icon {
+  font-size: clamp(20px, 4vw, 24px);
+  color: #fff;
+  transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.icon:hover {
+  color: #d4af37;
+}
+
+.footer-left {
+  margin-top: 10px;
+  text-align: left;
+}
+
+.footer-left p {
+  margin: 0;
+  font-size: clamp(12px, 2vw, 14px);
+  color: #bbb;
+  line-height: 1.4;
+}
+
+/* دعم الاتجاه العربي */
+[dir="rtl"] .footer-left {
+  text-align: right;
+}
+
+[dir="rtl"] .social-footer {
+  direction: rtl;
+}
+
+/* تحسينات الاستجابة */
+@media (max-width: 768px) {
+  .social-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 10px;
+    margin-top: 30px;
+  }
+
+  .footer-right {
+    justify-content: center;
+    gap: 12px;
+    flex-basis: 100%;    /* إضافة */
+  }
+
+  .footer-left {
+    text-align: center;
+    width: 100%;
+    margin-top: 5px;
+    flex-basis: 100%;    /* إضافة */
+  }
+}
+
+@media (max-width: 480px) {
+  .icon {
+    width: 35px;
+    height: 35px;
+    font-size: clamp(16px, 4vw, 20px);
+  }
+
+  .footer-left p {
+    font-size: 11px;
+  }
+
+  .social-footer {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">وذكر</div>
+
+    <ul class="nav-links">
+      <li><a href="01.html">HOME</a></li>
+      <li><a href="02.html">من نحن</a></li>
+      <li><a href="03.html">الحجز</a></li>
+      <li><a href="04.html">الشكوى</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger" aria-label="قائمة التنقل" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <div class="dropdown" id="dropdown">
+    <a href="01.html">HOME</a>
+    <a href="02.html">من نحن</a>
+    <a href="03.html">الحجز</a>
+    <a href="04.html">الشكوى</a>
+  </div>
+
+
+
+
+
+
+
+
+
+
+<!-- تذييل متجاوب -->
+<footer class="social-footer">
+  <div class="footer-right">
+    <a href="#" class="icon instagram" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="#" class="icon facebook" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener">
+      <i class="fab fa-facebook"></i>
+    </a>
+
+    <a href="mailto:example@mail.com" class="icon email" title="Email" aria-label="Email">
+      <i class="fas fa-envelope"></i>
+    </a>
+
+    <a href="https://wa.me/201234567890" class="icon whatsapp" title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <div class="footer-left">
+    <p>© 2025 جميع الحقوق محفوظة لمنصّة وذكّر</p>
+  </div>
+</footer>
+
+<!-- روابط Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const dropdown = document.getElementById('dropdown');
+
+    hamburger.addEventListener('click', () => {
+      dropdown.classList.toggle('active');
+    });
+
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        dropdown.classList.toggle('active');
+      }
+    });
+
+
+
+
+
+
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+
+  
+  <title>موقع وذكر - ناف بار ثابت</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #202020;
+      color: rgb(0, 0, 0);
+      padding-top: 85px; /* إضافة padding لمنع المحتوى من الاختفاء خلف الناف بار الثابت */
+    }
+
+
+
+
+
+nav {
+  background-color: #000000;
+  width: 90%;
+  height: 45px;
+  margin: 20px auto 0 auto;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  position: fixed; /* تغيير من relative إلى fixed */
+  z-index: 1000;
+  top: 20px; /* تحديد المسافة من الأعلى */
+  left: 50%; /* توسيط الناف بار أفقيًا */
+  transform: translateX(-50%); /* توسيط الناف بار أفقيًا */
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 22px;
+  color: #D4AF37;
+  user-select: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: block;
+  white-space: nowrap;
+}
+
+.nav-links li a:hover {
+  background-color: white;
+  color: #121212;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  position: relative; /* يبقى داخل الناف بار */
+  z-index: 10;
+}
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Dropdown menu تحت الناف بار */
+.dropdown {
+  display: none;
+  width: 90%;
+  margin: 0 auto;
+  background-color: #000000;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  padding: 10px 0;
+  text-align: center;
+  position: fixed; /* تغيير من relative إلى fixed */
+  z-index: 900;
+  top: 65px; /* تحديد المسافة من الأعلى لتكون أسفل الناف بار مباشرة */
+  left: 50%; /* توسيط القائمة المنسدلة أفقيًا */
+  transform: translateX(-50%); /* توسيط القائمة المنسدلة أفقيًا */
+}
+
+.dropdown.active {
+  display: block;
+}
+
+.dropdown a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 10px 0;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.dropdown a:hover {
+  background-color: white;
+  color: #121212;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+
+
+
+
+
+
+
+.hero {
+ 
+
+  width: 90vw;
+  height: 500px;
+  background-color: #000000;
+  border-radius: 15px;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  color: white;
+  font-family: 'Cairo', sans-serif;
+}
+
+.hero-text {
+  text-align: right;
+  max-width: 50%;
+}
+
+.hero-text h2 {
+  font-size: 2.8rem;
+  margin: 0 0 10px 0;
+  font-weight: bold;
+}
+
+.hero-text p {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.hero-image-container img {
+  width: 280px;
+  opacity: 0.4;
+  border-radius: 80px;
+  user-select: none;
+   margin-left: 33px;
+}
+
+
+
+
+/*كومنت المدير*/
+.post-section {
+  width: 90vw;
+  height: 33vh;
+  margin: 20px auto;
+  background-color: #000000;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+}
+
+.post-content {
+  max-width: 700px;
+  text-align: right; /* يخلي النصوص كلها على اليمين */
+  width: 100%;
+}
+
+
+.post-content p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+
+
+/*كومنت المدير*/
+.post-section0 {
+  width: 90vw;
+  height: 28vh;
+  margin: 20px auto;
+  background-color: #000000;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+}
+
+.post-content0 {
+  max-width: 700px;
+  text-align: right; /* النص على اليمين */
+  width: 100%;
+}
+
+
+.post-content0 p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+
+
+
+
+#gold-line {
+  height: 4px;
+  width: 0;
+  background-color: #D4AF37; /* لون جولد */
+  border-radius: 5px;
+  transition: width 3s ease;
+  margin: 30px auto;
+  max-width: 90vw; /* عرض الخط */
+}
+
+
+
+.three-boxes {
+  display: flex;
+  gap: 20px;
+  width: 80%;
+  margin: 100px auto;
+}
+
+.box { 
+  flex: 1;
+  background: #000000;
+  color: white;
+  padding: 22px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 20px;
+  border: 2px solid #ffffff;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+/* لما تتفعل */
+.box.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: 0.8s ease;
+}
+
+/* ظهور بالتتابع */
+.box:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.box:nth-child(2) {
+  transition-delay: 0.3s;
+}
+.box:nth-child(3) {
+  transition-delay: 0.5s;
+}
+
+
+
+
+
+#gold-line-80 {
+  height: 4px;
+  width: 0;
+  background-color: #D4AF37;
+  margin: 40px auto;
+  border-radius: 5px;
+  transition: width 3s ease;
+}
+
+
+
+
+
+.features-section {
+  display: flex;
+  gap: 25px;
+  width: 80%;
+  margin: 80px auto;
+}
+
+.boxa {
+  flex: 1;
+  background: #000000;
+  color: white;
+  padding: 50px 30px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 18px;
+  border: 2px solid #00ff40;
+  opacity: 0;
+  transform: translateY(50px);
+  min-height: 250px;
+}
+
+/* التأثير يطبق فقط على feature-box */
+.feature-box.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* التأخير بالتتابع */
+.feature-box:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.feature-box:nth-child(2) {
+  transition-delay: 0.4s;
+}
+.feature-box:nth-child(3) {
+  transition-delay: 0.7s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .features-section {
+    flex-direction: column;
+    width: 90%;
+  }
+  .boxa {
+    min-height: auto;
+    padding: 40px 20px;
+  }
+}
+
+
+
+
+
+
+
+
+.gold-line-section {
+  width: 100%;
+  margin: 60px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.gold-line-animate {
+  width: 0%;
+  height: 4px;
+  background: linear-gradient(to left, #D4AF37, #8c6c1a);
+  border-radius: 5px;
+  transition: width 1s ease;
+}
+
+/* عند ظهور الخط */
+.gold-line-animate.show {
+  width: 90%;  /* ✨ يصل لـ 90% من عرض الصفحة */
+}
+
+
+
+
+
+
+
+
+.faq-section {
+  width: 80%;
+  margin: 80px auto;
+  color: white;
+}
+
+.faq-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 35px;
+  font-weight: bold;
+}
+
+.faq-box {
+  background: #111;
+  border: 1px solid #D4AF37;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.faq-box:hover {
+  background: #1a1a1a;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 20px;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.faq-box.active .arrow {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  font-size: 17px;
+  line-height: 1.7;
+  transition: max-height 0.4s ease;
+  margin-top: 0;
+}
+
+.faq-box.active .faq-answer {
+  max-height: 300px;
+  margin-top: 10px;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .faq-section {
+    width: 90%;
+  }
+  .faq-question {
+    font-size: 18px;
+  }
+  .faq-answer {
+    font-size: 16px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* أيقونات */
+.social-box {
+  display: flex;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.social-icon svg {
+  transition: 0.3s ease;
+}
+
+.social-icon svg:hover {
+  transform: scale(1.2);
+  fill: white;
+}
+
+.footer-mail {
+  color: #aaa;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* الخط الذهبي */
+#footer-gold-line {
+  width: 0;
+  height: 3px;
+  background: #D4AF37;
+  margin: 30px auto;
+  transition: width 2.2s ease;
+  border-radius: 4px;
+  max-width: 85%;
+}
+
+.footer-bottom {
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+  margin-top: 20px;
+  border-top: 1px solid #222;
+  padding-top: 15px;
+}
+
+/* متجاوب */
+@media (max-width: 768px) {
+  .footer-top {
+    text-align: center;
+  }
+
+  .social-box {
+    justify-content: center;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+#floating-letters {
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* ما تمنعش التفاعل مع باقي الصفحة */
+  overflow: hidden;
+  z-index: 0; /* تحت باقي المحتوى */
+}
+
+.letter {
+  position: absolute;
+  font-size: 12px;
+  color: rgba(255, 196, 0, 0.15); /* لون ذهبي شفاف */
+  user-select: none;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { 
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+
+
+
+
+
+
+
+/* 🎯 علاج كل مشاكل الموبايل */
+
+@media (max-width: 768px) {
+
+  /*  NAV */
+  nav {
+    width: 95%;
+    height: 50px;
+    padding: 0 15px;
+  }
+
+  .dropdown {
+    width: 95%;
+  }
+
+
+  /*  HERO */
+  .hero {
+    flex-direction: column;
+    height: auto;
+    text-align: center;
+    padding: 25px 20px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+  }
+
+  .hero-text h2 {
+    font-size: 2rem;
+  }
+
+  .hero-text p {
+    font-size: 1.2rem;
+  }
+
+  .hero-image-container img {
+    width: 70%;
+    margin: 15px auto 0 auto;
+    display: block;
+  }
+
+
+  /*  COMMENT SECTIONS */
+  .post-section,
+  .post-section0 {
+    height: auto !important;
+    padding: 20px;
+  }
+
+  .post-content p {
+    font-size: 1rem;
+  }
+
+
+  /*  THREE BOXES */
+  .three-boxes {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .box {
+    font-size: 18px;
+    padding: 18px;
+  }
+
+
+  /*  FEATURES-boxes */
+  .features-section {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .boxa {
+    padding: 30px 20px;
+    min-height: auto;
+  }
+
+  .boxa h3 {
+    font-size: 20px;
+  }
+
+
+
+  /* FAQ */
+  .faq-section {
+    width: 92%;
+  }
+
+  .faq-question {
+    font-size: 17px;
+  }
+
+  .faq-answer {
+    font-size: 15px;
+  }
+
+
+  /* footer */
+  .footer-top {
+    text-align: center;
+  }
+
+  .footer-section {
+    min-width: 100%;
+  }
+
+  #footer-gold-line {
+    width: 90% !important;
+  }
+
+}
+
+
+
+
+
+
+@media (max-width: 768px) {
+  nav {
+    width: 85%;            /* نخلي العرض 90% */
+    left: 50%;             /* نثبت في منتصف العرض */
+    transform: translateX(-50%); /* نرجع لتوسيط الناف بار */
+    margin: 20px auto 0 auto; /* ندي margin من فوق زي ما هو */
+  }
+
+  .dropdown {
+    width: 90%;            /* نفس العرض للقائمة المنسدلة */
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0 auto;
+  }
+
+  .nav-links {
+    display: none;         /* اخفاء القوائم التقليدية */
+  }
+
+  .hamburger {
+    display: flex;         /* اظهار الهامبرجر */
+  }
+}
+nav {
+  height: 43px; /* أو 40px حسب اللي يعجبك */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.social-footer {
+  width: 100%;
+  background: #0d0d0d;
+  color: #fff;
+  padding: 20px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid #d4af37;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 50px;
+  box-sizing: border-box;  /* إضافة */
+}
+
+.footer-right {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.icon {
+  font-size: clamp(20px, 4vw, 24px);
+  color: #fff;
+  transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.icon:hover {
+  color: #d4af37;
+}
+
+.footer-left {
+  margin-top: 10px;
+  text-align: left;
+}
+
+.footer-left p {
+  margin: 0;
+  font-size: clamp(12px, 2vw, 14px);
+  color: #bbb;
+  line-height: 1.4;
+}
+
+/* دعم الاتجاه العربي */
+[dir="rtl"] .footer-left {
+  text-align: right;
+}
+
+[dir="rtl"] .social-footer {
+  direction: rtl;
+}
+
+/* تحسينات الاستجابة */
+@media (max-width: 768px) {
+  .social-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 10px;
+    margin-top: 30px;
+  }
+
+  .footer-right {
+    justify-content: center;
+    gap: 12px;
+    flex-basis: 100%;    /* إضافة */
+  }
+
+  .footer-left {
+    text-align: center;
+    width: 100%;
+    margin-top: 5px;
+    flex-basis: 100%;    /* إضافة */
+  }
+}
+
+@media (max-width: 480px) {
+  .icon {
+    width: 35px;
+    height: 35px;
+    font-size: clamp(16px, 4vw, 20px);
+  }
+
+  .footer-left p {
+    font-size: 11px;
+  }
+
+  .social-footer {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+  </style>
+
+</head>
+
+
+
+
+
+  
+
+
+
+
+
+<body>
+
+  <nav>
+    <div class="logo">وذكر</div>
+    <ul class="nav-links">
+      <li><a href="01.html">HOME</a></li>
+      <li><a href="02.html">من نحن</a></li>
+      <li><a href="03.html">الحجز</a></li>
+      <li><a href="04.html">الشكوى</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="قائمة التنقل" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <div class="dropdown" id="dropdown">
+    <a href="01.html">HOME</a>
+    <a href="02.html">من نحن</a>
+    <a href="03.html">الحجز</a>
+    <a href="04.html">الشكوى</a>
+  </div>
+  
+
+
+
+
+
+
+
+<div class="hero">
+  <div class="hero-text">
+    <h2>تعلم القرآن online</h2>
+    <p>انضم لأهل القرآن</p>
+    <h2>رجال | سيدات</h2>
+  </div>
+  <div class="hero-image-container">
+    <img src="0001.jpg" alt="مصحف" />
+  </div>
+</div>
+
+
+
+
+
+
+
+<section class="post-section">
+  <div class="post-content">
+    <p>comment</p>
+    <p> Eng / محمود محمد حسان </p>
+ <p>تم بحمدالله تطوير منصّة وذكر لتُيسّر تعلم القرآن الكريم Online،
+   وتمكّن المستخدم من الحجز مع معلمين ومعلمات متميّزين في تعليم كتاب الله عز وجل.</p>
+  </div>
+</section>
+
+
+
+<div id="gold-line"></div>
+
+
+
+
+
+<section class="three-boxes">
+  <div class="box fade-box">اطفال 1</div>
+  <div class="box fade-box">شباب 2</div>
+  <div class="box fade-box">كبار 3</div>
+</section>
+
+
+
+
+<div id="gold-line-80"></div>
+
+
+
+
+<section class="features-section">
+  <div class="boxa feature-box">
+    <h3>شهادات معتمدة</h3>
+    <p>تحصل على شهادة بعد كل مستوى لإثبات تقدمك.</p>
+  </div>
+  <div class="boxa feature-box">
+    <h3>حصص مجانية شهريًا</h3>
+    <p>جلسة مجانية كل شهر لمراجعة مستوى التقدم.</p>
+  </div>
+  <div class="boxa feature-box">
+    <h3>مواعيد مرنة</h3>
+    <p>اختار مواعيد تناسب وقتك بدون التزام صعب.</p>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<div class="gold-line-section">
+  <div class="gold-line-animate"></div>
+</div>
+
+
+
+
+
+
+
+
+<section class="faq-section">
+  <h2 class="faq-title">الأسئلة الشائعة</h2>
+
+  <div class="faq-box">
+    <div class="faq-question">
+      <span>مين يقدر ينضم للمنصة؟</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      يمكن للرجال والسيدات من جميع الأعمار الانضمام بسهولة.
+    </div>
+  </div>
+
+  <div class="faq-box">
+    <div class="faq-question">
+      <span>هل يمكن اختيار معلم أو معلمة؟</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      نعم، يمكنك اختيار الأفضل بالنسبة لك بكل سهولة.
+    </div>
+  </div>
+
+  <div class="faq-box">
+    <div class="faq-question">
+      <span>هل الحصص أونلاين بالكامل؟</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      نعم، كل الحصص أونلاين عبر مكالمات فيديو عالية الجودة.
+    </div>
+  </div>
+
+
+  
+  <div class="faq-box">
+    <div class="faq-question">
+      <span>مين يقدر ينضم للمنصة؟</span>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-answer">
+      يمكن للرجال والسيدات من جميع الأعمار الانضمام بسهولة.
+    </div>
+  </div>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="post-section0">
+  <div class="post-content0">
+    <p>comment</p>
+    <p> Eng / محمود محمد حسان </p>
+
+   <p> عند استخدامك للهاتف     
+  اضغط على أيقونة الـ 3 شرطات (☰) أعلى  الصفحة   
+  للاطلاع على خيارات التعليم:
+
+  </p>
+
+  </div>
+</section>
+
+
+
+<!-- تذييل متجاوب -->
+<footer class="social-footer">
+  <div class="footer-right">
+    <a href="#" class="icon instagram" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="#" class="icon facebook" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener">
+      <i class="fab fa-facebook"></i>
+    </a>
+
+    <a href="mailto:example@mail.com" class="icon email" title="Email" aria-label="Email">
+      <i class="fas fa-envelope"></i>
+    </a>
+
+    <a href="https://wa.me/201234567890" class="icon whatsapp" title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <div class="footer-left">
+    <p>© 2025 جميع الحقوق محفوظة لمنصّة وذكّر</p>
+  </div>
+</footer>
+
+<!-- روابط Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+
+
+
+
+
+
+
+<div id="floating-letters"></div>
+
+
+
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const dropdown = document.getElementById('dropdown');
+
+    hamburger.addEventListener('click', () => {
+      dropdown.classList.toggle('active');
+    });
+
+    // دعم فتح القائمة بالكيبورد (اختياري)
+    hamburger.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        dropdown.classList.toggle('active');
+      }
+    });
+
+
+
+
+
+  let goldLineDone = false;
+
+  window.addEventListener("scroll", function () {
+    if (!goldLineDone) {
+      document.getElementById("gold-line").style.width = "100%";
+      goldLineDone = true;
+    }
+  });
+
+
+
+
+  const boxes = document.querySelectorAll(".fade-box");
+
+  window.addEventListener("scroll", () => {
+    boxes.forEach(box => {
+      const rect = box.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 50) {
+        box.classList.add("show");
+      }
+    });
+  });
+
+    
+
+
+const goldLine80 = document.getElementById("gold-line-80");
+let goldLine80Triggered = false;
+
+window.addEventListener("scroll", function () {
+  const rect = goldLine80.getBoundingClientRect();
+
+  if (!goldLine80Triggered && rect.top < window.innerHeight - 150) {
+    goldLine80.style.width = "90%"; 
+    goldLine80Triggered = true;
+  }
+});
+
+
+
+
+
+
+   
+
+
+  const featureBoxes = document.querySelectorAll(".features-section .feature-box");
+
+  window.addEventListener("scroll", () => {
+    featureBoxes.forEach(boxa => {
+      const rect = boxa.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 50) {
+        boxa.classList.add("show");
+      }
+    });
+  });
+
+
+
+
+
+
+
+
+const goldLine = document.querySelector(".gold-line-animate");
+
+window.addEventListener("scroll", () => {
+  const rect = goldLine.getBoundingClientRect();
+
+  if (rect.top < window.innerHeight - 50) {
+    goldLine.classList.add("show");
+  }
+});
+
+
+
+
+const faqBoxes = document.querySelectorAll(".faq-box");
+
+faqBoxes.forEach(box => {
+  box.addEventListener("click", () => {
+    box.classList.toggle("active");
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  const container = document.getElementById('floating-letters');
+const letters =  [
+  'بَ', 'بُ', 'بِ', 'بّ', 'بْ',
+  'تَ', 'تُ', 'تِ', 'تّ', 'تْ',
+  'ثَ', 'ثُ', 'ثِ', 'ثّ', 'ثْ',
+  'جَ', 'جُ', 'جِ', 'جّ', 'جْ',
+  'حَ', 'حُ', 'حِ', 'حّ', 'حْ'
+]; // عدل الحروف حسب ما تحب
+
+function createLetter() {
+  const span = document.createElement('span');
+  span.classList.add('letter');
+  span.textContent = letters[Math.floor(Math.random() * letters.length)];
+
+  // موقع الحرف أفقي عشوائي (من 0% إلى 100%)
+  span.style.left = Math.random() * 100 + 'vw';
+
+  // مدة التحريك عشوائية من 6 إلى 12 ثانية
+  const duration = 6 + Math.random() * 6;
+  span.style.animationDuration = duration + 's';
+
+  container.appendChild(span);
+
+  // إزالة الحرف بعد انتهاء التحريك
+  setTimeout(() => {
+    container.removeChild(span);
+  }, duration * 1000);
+}
+
+// توليد حرف جديد كل 900 ميللي ثانية (تقدر تغيرها)
+setInterval(createLetter, 900);
+
+
+
+</script>
+
+
+
+
+</body>
+</html>

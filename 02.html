@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!--
+    ملف: صفحة "وذكر" - ناف بار ثابت
+    وصف: صفحة HTML واحدة تحتوي على CSS و JS مضمّن (inline).
+    ملاحظات: لا تغيرت أي إعدادات/ألوان/نصوص/سلوك — فقط ترتيب وإضافة تعليقات لتوضيح الأجزاء.
+  -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0" />
+  <title>موقع وذكر - ناف بار ثابت</title>
+
+  <!--
+    قسم: الأنماط (CSS)
+    ملاحظة: جميع قواعد الـ CSS مأخوذة من الكود الأصلي، مُنظّمة ومقسمة عبر تعليقات لأقسام واضحة.
+  -->
+  <style>
+    /* =========================
+       استيراد الخط
+       ========================= */
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+    /* =========================
+       أساس الصفحة والتحسينات العامة
+       - box-sizing
+       - body (خلفية، خط، padding-top لمحاذاة النافبار الثابت)
+       ========================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: #202020;
+      color: #000000;
+      padding-top: 85px;
+      width: 100%;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* =========================
+       شريط التنقل (navbar) - تصميم ثابت في الأعلى
+       - عرض، ارتفاع، محاذاة، ظل، زر الهامبرغر مخفي على الشاشات الكبيرة
+       ========================= */
+    nav {
+      background-color: #000000;
+      width: 90%;
+      max-width: 1200px;
+      min-width: 280px;
+      height: 45px;
+      margin: 20px auto 0 auto;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      position: fixed;
+      z-index: 1000;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 22px;
+      color: #D4AF37;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: block;
+      white-space: nowrap;
+    }
+
+    .nav-links li a:hover {
+      background-color: white;
+      color: #121212;
+    }
+
+    /* زر الهامبرغر (يظهر على الشاشات الصغيرة) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      position: relative;
+      z-index: 10;
+      padding: 5px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: white;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* قائمة السقوط (dropdown) للهاتف */
+    .dropdown {
+      display: none;
+      width: 90%;
+      max-width: 1200px;
+      min-width: 280px;
+      margin: 0 auto;
+      background-color: #000000;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      padding: 10px 0;
+      text-align: center;
+      position: fixed;
+      z-index: 900;
+      top: 65px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .dropdown.active {
+      display: block;
+    }
+
+    .dropdown a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 10px 0;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown a:hover {
+      background-color: white;
+      color: #121212;
+    }
+
+    /* =========================
+       الحروف العائمة (خلفية تزيينية)
+       - حاوية تملأ الشاشة، عناصر letter متحركة صعودًا عبر keyframes floatUp
+       ========================= */
+    #floating-letters {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .letter {
+      position: absolute;
+      font-size: 12px;
+      color: rgba(255, 196, 0, 0.15);
+      user-select: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    /* =========================
+       صناديق المحتوى (المربعات) - custom-box, animated-box
+       - إعدادات العرض، التدرج، التحريك عند الظهور
+       ========================= */
+    .custom-box {
+      width: 90%;
+      max-width: 1300px;
+      background-color: #000;
+      color: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      margin: 1rem auto;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      line-height: 1.6;
+      word-wrap: break-word;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .custom-box.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .calm-divider {
+      border: none;
+      height: 2px;
+      width: 90%;
+      max-width: 800px;
+      margin: 2.5rem auto;
+      background: linear-gradient(90deg, rgba(30,136,229,0) 0%, rgba(227, 250, 25, 0.4) 50%, rgba(30,136,229,0) 100%);
+      filter: drop-shadow(0 0 4px rgba(30,136,229,0.15));
+      border-radius: 1px;
+    }
+
+    .animated-box {
+      width: 90%;
+      max-width: 1300px;
+      background-color: black;
+      color: white;
+      border-radius: 15px;
+      padding: 15px 20px;
+      margin: 20px auto;
+      opacity: 0;
+      transform: translateX(-100%);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      line-height: 1.6;
+    }
+
+    .animated-box.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* =========================
+       قسم المنصات (platforms-section)
+       - شبكية مرنة، صناديق لكل منصة مع انتقالات
+       ========================= */
+    .platforms-section {
+      width: 95%;
+      max-width: 1200px;
+      margin: 80px auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .platform-box {
+      background: black;
+      padding: 20px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      border: 2px solid #37afd4;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease-out;
+      flex: 1 1 300px;
+    }
+
+    .platform-box img {
+      width: 100%;
+      height: auto;
+      max-width: 270px;
+      max-height: 150px;
+      object-fit: contain;
+      border-radius: 10px;
+      user-select: none;
+    }
+
+    .platform-box p {
+      color: white;
+      margin-top: 15px;
+      font-size: clamp(16px, 2vw, 18px);
+      min-height: 24px;
+    }
+
+    .from-right {
+      transform: translateX(80px);
+    }
+
+    .from-left {
+      transform: translateX(-80px);
+    }
+
+    .from-bottom {
+      transform: translateY(80px);
+    }
+
+    .platform-box.show {
+      opacity: 1;
+      transform: translate(0);
+    }
+
+    /* =========================
+       عناوين الأقسام (section-title, scroll-title)
+       ========================= */
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 700;
+      margin: 40px 0 20px;
+      opacity: 0;
+      color: wheat;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s ease forwards;
+      padding: 0 15px;
+    }
+
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-title {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      text-align: center;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 700;
+      margin: 40px 0 20px;
+      color: wheat;
+      padding: 0 15px;
+    }
+
+    .scroll-title.visible {
+      opacity: 1;
+    }
+
+    /* =========================
+       صندوق التمرير الرئيسي (scroll-box)
+       - يتحكم به IntersectionObserver لاظهار الحركة
+       ========================= */
+    .scroll-box {
+      width: 90%;
+      max-width: 1055px;
+      background: #000;
+      color: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 100px auto;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+      line-height: 1.6;
+    }
+
+    .scroll-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       فوتر التواصل الاجتماعي
+       ========================= */
+    .social-footer {
+      width: 100%;
+      background: #0d0d0d;
+      color: #fff;
+      padding: 20px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid #d4af37;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 50px;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .icon {
+      font-size: clamp(20px, 4vw, 24px);
+      color: #fff;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+    }
+
+    .icon:hover {
+      color: #d4af37;
+    }
+
+    .footer-left {
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .footer-left p {
+      margin: 0;
+      font-size: clamp(12px, 2vw, 14px);
+      color: #bbb;
+      line-height: 1.4;
+    }
+
+    /* =========================
+       ميديا كويري لتحسين العرض على شاشات مختلفة
+       - 1200px, 992px, 768px, 480px, 360px, 1600px
+       ========================= */
+    @media (max-width: 1200px) {
+      nav, .dropdown {
+        width: 95%;
+      }
+
+      .platforms-section {
+        gap: 15px;
+      }
+
+      .platform-box {
+        max-width: 300px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .platform-box {
+        max-width: 280px;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 80px;
+      }
+
+      nav {
+        height: 50px;
+        width: 95%;
+        padding: 0 15px;
+        top: 15px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .dropdown {
+        top: 65px;
+        width: 95%;
+      }
+
+      .platforms-section {
+        flex-direction: column;
+        align-items: center;
+        margin: 60px auto;
+      }
+
+      .platform-box {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto;
+      }
+
+      .social-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+      }
+
+      .footer-right {
+        justify-content: center;
+      }
+
+      .footer-left {
+        text-align: center;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding-top: 75px;
+      }
+
+      nav {
+        height: 45px;
+        padding: 0 10px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .dropdown a {
+        font-size: 16px;
+        padding: 8px 0;
+      }
+
+      .custom-box,
+      .animated-box,
+      .scroll-box {
+        width: 95%;
+        padding: 15px;
+      }
+
+      .section-title,
+      .scroll-title {
+        font-size: 1.5rem;
+        margin: 30px 0 15px;
+      }
+
+      .platform-box {
+        padding: 15px;
+      }
+
+      .platform-box img {
+        max-height: 120px;
+      }
+
+      .social-footer {
+        padding: 15px 10px;
+      }
+
+      .icon {
+        width: 35px;
+        height: 35px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      body {
+        padding-top: 70px;
+      }
+
+      nav {
+        height: 40px;
+        border-radius: 15px;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      .section-title,
+      .scroll-title {
+        font-size: 1.3rem;
+      }
+
+      .custom-box,
+      .animated-box,
+      .scroll-box {
+        padding: 12px;
+        border-radius: 10px;
+      }
+
+      .platform-box {
+        padding: 12px;
+      }
+
+      .footer-left p {
+        font-size: 11px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      nav, .dropdown {
+        max-width: 1400px;
+      }
+
+      .platforms-section {
+        max-width: 1400px;
+      }
+
+      .custom-box,
+      .animated-box,
+      .scroll-box {
+        max-width: 1000px;
+      }
+    }
+
+    /* تحسينات للتوافق مع شاشات اللمس */
+    @media (hover: none) and (pointer: coarse) {
+      .nav-links li a,
+      .dropdown a {
+        padding: 10px 15px;
+      }
+
+      .icon {
+        padding: 8px;
+      }
+    }
+
+    /* دعم الاتجاه العربي (RTL) */
+    [dir="rtl"] .footer-left {
+      text-align: right;
+    }
+
+    [dir="rtl"] .social-footer {
+      direction: rtl;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================
+       شريط التنقل الرئيسي (HTML)
+       - يحتوي على العلامة/logo وروابط التنقل وزر الهامبرغر
+       ========================= -->
+  <nav>
+    <div class="logo">وذكر</div>
+
+    <ul class="nav-links">
+      <li><a href="01.html">HOME</a></li>
+      <li><a href="02.html">من نحن</a></li>
+      <li><a href="03.html">الحجز</a></li>
+      <li><a href="04.html">الشكوى</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger" aria-label="قائمة التنقل" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <!-- =========================
+       قائمة السقوط (Dropdown) للهاتف
+       ========================= -->
+  <div class="dropdown" id="dropdown">
+    <a href="01.html">HOME</a>
+    <a href="02.html">من نحن</a>
+    <a href="03.html">الحجز</a>
+    <a href="04.html">الشكوى</a>
+  </div>
+
+  <!-- =========================
+       عنوان القسم "من نحن"
+       ========================= -->
+  <h2 class="section-title">من نحن</h2>
+
+  <!-- =========================
+       الحروف العائمة (حاوية ديناميكية) - عناصر تُنشأ بواسطة JavaScript
+       ========================= -->
+  <div id="floating-letters"></div>
+
+  <!-- =========================
+       مربع المحتوى الأول (custom-box)
+       - نص تعريفي عن المنصة
+       ========================= -->
+  <div class="custom-box" id="animatedBox">
+    <p>نحن منصّة تعليمية متخصصة في توفير بيئة تفاعلية لتعلّم القرآن الكريم أونلاين،
+       صُممت لتسهيل الوصول إلى معلمين ومعلمات مؤهلين
+       يمتلكون الخبرة والكفاءة في تعليم كتاب الله لجميع الفئات العمرية  
+       نوفر لك إمكانية الحجز بسهولة، اختيار المعلّم المناسب لك،
+       وتحديد الوقت المناسب  لجدولك اليومي </p>
+  </div>
+
+  <hr class="calm-divider" />
+
+  <!-- =========================
+       مربع المحتوى الثاني (animated-box)
+       - نص يوضح توفر معلمات وخيارات للسيدات
+       ========================= -->
+  <div class="animated-box" id="animatedBoxJS">
+    <p>توفر منصتنا معلمات مؤهلات ومتخصصات في تعليم القرآن الكريم، بحيث يمكن للسيدات اختيار المعلمة التي تناسبهن بكل سهولة.
+    نحرص على توفير بيئة تعليمية آمنة ومرنة تتيح للسيدات حجز الدروس في الأوقات التي تتناسب مع الطالبه</p>
+  </div>
+
+  <!-- =========================
+       عنوان قسم المنصات
+       ========================= -->
+  <h2 id="scrollTitle" class="scroll-title">يتم الحضور على المنصات التاليه  </h2>
+
+  <!-- =========================
+       قسم المنصات (Google Meet, Zoom, Teams)
+       - ثلاث صناديق تحتوي على صورة واسم المنصة
+       ========================= -->
+  <div class="platforms-section">
+    <div class="platform-box from-right">
+      <img src="images.png" alt="Google Meet" loading="lazy" onerror="this.style.display='none'">
+      <p>جوجل Meet</p>
+    </div>
+
+    <div class="platform-box from-bottom">
+      <img src="zoom.jpg" alt="Zoom" loading="lazy" onerror="this.style.display='none'">
+      <p>zoom</p>
+    </div>
+
+    <div class="platform-box from-left">
+      <img src="tem.jpg" alt="Teams" loading="lazy" onerror="this.style.display='none'">
+      <p>Teams</p>
+    </div>
+  </div>
+
+  <!-- =========================
+       صندوق التمرير (scroll-box)
+       - يحتوي على معلومات الحجز وملاحظات
+       ========================= -->
+  <div class="scroll-box">
+    <p>comment</p>
+    <p> Eng / محمود محمد حسان </p>
+    <p>للحجز أو الاستفسار، يُرجى الضغط على خيار "الحجز" للتواصل مع أحد أعضاء منصّة وذكّر.</p>
+  </div>
+
+  <!-- =========================
+       فوتر التواصل الاجتماعي
+       - أيقونات وروابط، ونص حقوق النشر
+       ========================= -->
+  <footer class="social-footer">
+    <div class="footer-right">
+      <a href="#" class="icon instagram" title="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="#" class="icon facebook" title="Facebook">
+        <i class="fab fa-facebook"></i>
+      </a>
+
+      <a href="mailto:example@mail.com" class="icon email" title="Email">
+        <i class="fas fa-envelope"></i>
+      </a>
+
+      <a href="https://wa.me/201234567890" class="icon whatsapp" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+
+    <div class="footer-left">
+      <p>© 2025 جميع الحقوق محفوظة لمنصّة وذكّر</p>
+    </div>
+  </footer>
+
+  <!-- رابط أيقونات Font Awesome (محفوظ كما هو) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- =========================
+       سكربت الجافاسكربت (JS)
+       - جميع الأحداث البرمجية الموجودة في الكود الأصلي
+       - مُنظّم ومُعلّق فوق كل كتلة لتوضيح وظيفتها
+       ========================= -->
+  <script>
+    // =========================
+    // عناصر DOM الأساسية (شريط الهامبرغر و dropdown)
+    // =========================
+    const hamburger = document.getElementById('hamburger');
+    const dropdown = document.getElementById('dropdown');
+
+    // تفعيل/إلغاء قائمة الهامبرغر عند النقر
+    hamburger.addEventListener('click', () => {
+      dropdown.classList.toggle('active');
+      // إضافة/إزالة حالة الهامبرغر النشطة (لأغراض التأثير)
+      hamburger.classList.toggle('active');
+    });
+
+    // دعم التحكم من لوحة المفاتيح (Enter أو Space)
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        dropdown.classList.toggle('active');
+        hamburger.classList.toggle('active');
+      }
+    });
+
+    // إغلاق القائمة عند النقر خارجها (يحافظ على السلوك الأصلي)
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !dropdown.contains(e.target) && dropdown.classList.contains('active')) {
+        dropdown.classList.remove('active');
+        hamburger.classList.remove('active');
+      }
+    });
+
+    // =========================
+    // تحسين ظهور صناديق المنصات والعناصر المتحركة عند التمرير
+    // - نستخدم دالة checkVisibility للفحص البسيط بالإحداثيات
+    // =========================
+    const platformBoxes = document.querySelectorAll(".platform-box");
+    const animatedElements = document.querySelectorAll('.custom-box, .animated-box, .scroll-box');
+
+    function checkVisibility() {
+      // إظهار صناديق المنصات عندما تدخل شاشة العرض
+      platformBoxes.forEach(box => {
+        const rect = box.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100 && rect.bottom > 0) {
+          box.classList.add("show");
+        }
+      });
+
+      // تعديل ظهور عنوان scrollTitle بناءً على موقعه في الشاشة
+      const title = document.getElementById('scrollTitle');
+      if (title) {
+        const rect = title.getBoundingClientRect();
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < windowHeight * 0.85 && rect.bottom > windowHeight * 0.15) {
+          title.classList.add('visible');
+        } else {
+          title.classList.remove('visible');
+        }
+      }
+    }
+
+    // =========================
+    // استخدام IntersectionObserver لاظهار scroll-box بكفاءة
+    // =========================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (entry.target.classList.contains('scroll-box')) {
+            entry.target.classList.add('show');
+          }
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '50px'
+    });
+
+    // ربط الـ observer بعنصر scroll-box إن وجد
+    if (document.querySelector('.scroll-box')) {
+      observer.observe(document.querySelector('.scroll-box'));
+    }
+
+    // ربط أحداث النافذة للتحقق الدوري عند التمرير/تغيير الحجم/التحميل
+    window.addEventListener('scroll', checkVisibility);
+    window.addEventListener('resize', checkVisibility);
+    window.addEventListener('load', checkVisibility);
+
+    // =========================
+    // تحميل الصفحة الأولي: إظهار صناديق المحتوى مع تأخير لطيف
+    // =========================
+    window.addEventListener('DOMContentLoaded', () => {
+      const box = document.getElementById('animatedBox');
+      const box2 = document.getElementById('animatedBoxJS');
+
+      setTimeout(() => {
+        if (box) box.classList.add('visible');
+      }, 100);
+
+      setTimeout(() => {
+        if (box2) box2.classList.add('visible');
+      }, 300);
+
+      // التحقق الأولي من الرؤية
+      checkVisibility();
+    });
+
+    // =========================
+    // الحروف العائمة: إنشاء عناصر حرفية تتصاعد في الخلفية
+    // - حرف يتم إنشاؤه عشوائياً من المصفوفة letters
+    // - يتم إدارتها عبر createLetter و setInterval
+    // =========================
+    const container = document.getElementById('floating-letters');
+
+    const letters =  [
+      'بَ', 'بُ', 'بِ', 'بّ', 'بْ',
+      'تَ', 'تُ', 'تِ', 'تّ', 'تْ',
+      'ثَ', 'ثُ', 'ثِ', 'ثّ', 'ثْ',
+      'جَ', 'جُ', 'جِ', 'جّ', 'جْ',
+      'حَ', 'حُ', 'حِ', 'حّ', 'حْ'
+    ];
+
+    function createLetter() {
+      // في حالة عدم وجود الحاوية، نوقف التنفيذ (آمن)
+      if (!container) return;
+
+      // إنشاء عنصر span وحشو نص الحرف
+      const span = document.createElement('span');
+      span.classList.add('letter');
+      span.textContent = letters[Math.floor(Math.random() * letters.length)];
+
+      // ضبط الموضع الأفقي عشوائياً (بالنسبة المئوية من عرض العرض)
+      span.style.left = Math.random() * 100 + 'vw';
+
+      // مدة الحركة عشوائية بين 6 و 12 ثانية
+      const duration = 6 + Math.random() * 6;
+      span.style.animationDuration = duration + 's';
+
+      // إضافة العنصر للحاوية
+      container.appendChild(span);
+
+      // إزالة العنصر بعد انتهاء مدته لمنع تراكم العناصر
+      setTimeout(() => {
+        if (span.parentNode === container) {
+          container.removeChild(span);
+        }
+      }, duration * 1000);
+    }
+
+    // =========================
+    // إنشاء دفعة أولية من الحروف عند التحميل
+    // =========================
+    for (let i = 0; i < 15; i++) {
+      setTimeout(createLetter, i * 300);
+    }
+
+    // الاستمرار في إنشاء حروف بشكل دوري
+    setInterval(createLetter, 900);
+
+    // =========================
+    // تحسين إعادة الحجم: تقليل عدد نداءات checkVisibility أثناء تغيير الحجم
+    // =========================
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        checkVisibility();
+      }, 250);
+    });
+
+    // =========================
+    // تحسين تجربة اللمس: التزامن مع أحداث اللمس (passive listener)
+    // =========================
+    document.addEventListener('touchstart', () => {}, { passive: true });
+  </script>
+
+</body>
+</html>
